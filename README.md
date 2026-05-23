@@ -1,7 +1,6 @@
 # AI Project: AgroInsight Crop Advisory System
 
-Group members: [Fill names and IDs .] leaves 4 place holder
-Submission deadline: April 16, 2025
+
 
 ## 1) Project Title
 
