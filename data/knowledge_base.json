@@ -1,0 +1,51 @@
+{
+  "facts": [
+    "crop(maize)",
+    "crop(tomato)",
+    "soil_moisture(low)",
+    "temperature(high)"
+  ],
+  "rules": [
+    {
+      "name": "maize_n_def",
+      "if": [
+        "crop(?c)",
+        "symptom(?c,yellow_leaves)",
+        "symptom(?c,stunted_growth)"
+      ],
+      "then": "diagnosis(?c,nitrogen_deficiency)"
+    },
+    {
+      "name": "tomato_early_blight",
+      "if": [
+        "crop(tomato)",
+        "symptom(tomato,leaf_spots)",
+        "humidity(high)"
+      ],
+      "then": "diagnosis(tomato,early_blight)"
+    },
+    {
+      "name": "aphid_infest",
+      "if": [
+        "symptom(?c,leaf_curl)",
+        "pest_seen(aphids)"
+      ],
+      "then": "diagnosis(?c,aphid_infestation)"
+    },
+    {
+      "name": "irrigation_needed",
+      "if": [
+        "soil_moisture(low)"
+      ],
+      "then": "action(irrigate)"
+    },
+    {
+      "name": "irrigate_morning",
+      "if": [
+        "action(irrigate)",
+        "temperature(high)"
+      ],
+      "then": "action(irrigate_morning)"
+    }
+  ]
+}
